@@ -21,9 +21,18 @@ Whichever side changes last wins; the other side is updated to match.
 ## Requirements
 
 - Drupal 10 or 11
-- [Embargo](https://github.com/discoverygarden/embargo) and the Islandora base module
+- [Embargo](https://github.com/discoverygarden/embargo) (tested with 1.8) and the Islandora base module (2.x)
 - A node content type to hold the fields. The field instances are shipped as *optional* config for the
   `islandora_object` content type; on a site without it the module still installs (you add the fields to your own bundle).
+
+## Install
+
+```
+composer config repositories.embargo_sync vcs https://github.com/uncw-library/embargo_sync
+composer require uncw-library/embargo_sync:^1.0
+drush en embargo_sync
+drush embargo-sync:pull   # optional: backfill node fields from existing embargoes
+```
 
 ## Node fields
 
@@ -73,3 +82,7 @@ Kernel tests live in `tests/src/Kernel`. Run them in a Drupal site that has Emba
 ```
 vendor/bin/phpunit -c web/core web/modules/custom/embargo_sync/tests
 ```
+
+## License
+
+MIT. See `LICENSE`.

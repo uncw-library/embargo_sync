@@ -1,13 +1,18 @@
 {
-  "name": "uncw/embargo_sync",
+  "name": "uncw-library/embargo_sync",
   "description": "Two-way sync between node embargo fields (editable by Islandora Workbench) and Embargo entities (editable in the Embargo admin UI).",
   "type": "drupal-module",
-  "license": "GPL-2.0-or-later",
+  "license": "MIT",
+  "homepage": "https://github.com/uncw-library/embargo_sync",
+  "support": {
+    "issues": "https://github.com/uncw-library/embargo_sync/issues",
+    "source": "https://github.com/uncw-library/embargo_sync"
+  },
   "require": {
     "php": ">=8.1",
     "drupal/core": "^10 || ^11",
-    "discoverygarden/embargo": "*",
-    "drupal/islandora": "*"
+    "discoverygarden/embargo": "^1.8",
+    "drupal/islandora": "^2"
   },
   "autoload": {
     "psr-4": {
