@@ -1,0 +1,63 @@
+<?php
+
+/**
+ * @file
+ * Two-way sync between node embargo fields and Embargo entities.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_node_insert().
+ */
+function embargo_sync_node_insert(EntityInterface $node): void {
+  \Drupal::service('embargo_sync.sync')->nodeToEmbargo($node);
+}
+
+/**
+ * Implements hook_node_update().
+ */
+function embargo_sync_node_update(EntityInterface $node): void {
+  \Drupal::service('embargo_sync.sync')->nodeToEmbargo($node);
+}
+
+/**
+ * Implements hook_node_predelete().
+ *
+ * Embargoes are removed with their node; don't write back to a dying node.
+ */
+function embargo_sync_node_predelete(EntityInterface $node): void {
+  \Drupal::service('embargo_sync.sync')->markDeleting((int) $node->id());
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for embargo entities.
+ */
+function embargo_sync_embargo_insert(EntityInterface $embargo): void {
+  \Drupal::service('embargo_sync.sync')->embargoToNode($embargo);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for embargo entities.
+ */
+function embargo_sync_embargo_update(EntityInterface $embargo): void {
+  \Drupal::service('embargo_sync.sync')->embargoToNode($embargo);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for embargo entities.
+ */
+function embargo_sync_embargo_delete(EntityInterface $embargo): void {
+  \Drupal::service('embargo_sync.sync')->embargoToNode($embargo, TRUE);
+}
+
+/**
+ * Implements hook_node_delete().
+ *
+ * The Embargo module leaves embargo entities behind when their node is
+ * deleted; remove them so they don't orphan.
+ */
+function embargo_sync_node_delete(EntityInterface $node): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('embargo');
+  $storage->delete($storage->loadByProperties(['embargoed_node' => $node->id()]));
+}

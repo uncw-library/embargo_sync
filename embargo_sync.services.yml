@@ -1,0 +1,4 @@
+services:
+  embargo_sync.sync:
+    class: Drupal\embargo_sync\EmbargoSync
+    arguments: ['@entity_type.manager']

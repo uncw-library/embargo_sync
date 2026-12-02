@@ -1,0 +1,12 @@
+name: Embargo Sync
+type: module
+description: 'Keeps node embargo fields (editable by Islandora Workbench) and Embargo entities (editable in the Embargo admin UI) in sync in both directions.'
+package: UNCW
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:datetime
+  - drupal:options
+  - drupal:user
+  - embargo:embargo
+  - islandora:islandora

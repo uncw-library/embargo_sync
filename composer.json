@@ -1,0 +1,17 @@
+{
+  "name": "uncw/embargo_sync",
+  "description": "Two-way sync between node embargo fields (editable by Islandora Workbench) and Embargo entities (editable in the Embargo admin UI).",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^10 || ^11",
+    "discoverygarden/embargo": "*",
+    "drupal/islandora": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Drupal\\embargo_sync\\": "src/"
+    }
+  }
+}
